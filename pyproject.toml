@@ -1,0 +1,19 @@
+[project]
+name = "inventario-ferreteria"
+version = "1.0.0"
+description = "Control de inventario de una ferretería: productos, proveedores, movimientos y reportes"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+markers = ["regla(id): regla de negocio de reglas_negocio.toml que verifica esta prueba"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RET", "DTZ"]
+# DTZ: es una aplicación de escritorio local, se trabaja con la fecha y hora
+# del equipo donde corre; no hay servidores en otras zonas horarias.
+ignore = ["DTZ001", "DTZ005", "DTZ011"]

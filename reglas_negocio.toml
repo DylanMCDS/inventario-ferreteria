@@ -1,0 +1,76 @@
+# reglas_negocio.toml — reglas de negocio del Control de Inventario de la ferretería
+# Formato: docs/PROPUESTA_REGLAS_NEGOCIO.md del proyecto IA VOY
+
+[proyecto]
+nombre  = "Control de Inventario · Ferretería"
+version = "1.0"
+
+[[regla]]
+id          = "RN-001"
+titulo      = "El inventario nunca queda en negativo"
+descripcion = "No se puede dar salida a más piezas de las que hay en existencia."
+severidad   = "alta"
+historia    = "HU-04"
+criterio    = "Dado un producto con 20 piezas, cuando se piden 21, entonces se rechaza la salida"
+# Sin patrón: la verifican las pruebas marcadas @pytest.mark.regla("RN-001")
+
+[[regla]]
+id          = "RN-002"
+titulo      = "El precio deja al menos 10% sobre el costo"
+descripcion = "Ningún producto se da de alta ni se reprecia por debajo del costo más el margen mínimo."
+severidad   = "alta"
+historia    = "HU-02"
+criterio    = "Dado un costo de 100, cuando el precio es 105, entonces se rechaza"
+# Sin patrón: la verifican las pruebas marcadas @pytest.mark.regla("RN-002")
+
+[[regla]]
+id          = "RN-003"
+titulo      = "Consultas SQL parametrizadas"
+descripcion = "Ninguna consulta SQL se arma con f-strings ni concatenando texto del usuario; se usan parámetros (?)."
+severidad   = "alta"
+rutas       = ["ferreteria/"]
+prohibido   = 'execute\(\s*f["\x27]|execute\([^)]*["\x27]\s*\+'
+responsable = "Equipo backend"
+
+[[regla]]
+id          = "RN-004"
+titulo      = "Aviso al llegar al mínimo"
+descripcion = "Un producto cuyas existencias llegan al mínimo o menos aparece en la lista de resurtido."
+severidad   = "media"
+historia    = "HU-05"
+criterio    = "Dado un producto con mínimo 5, cuando quedan 5 piezas, entonces aparece bajo mínimo"
+# Sin patrón: la verifica la prueba marcada @pytest.mark.regla("RN-004")
+
+[[regla]]
+id          = "RN-005"
+titulo      = "No se elimina un producto con existencias o movimientos"
+descripcion = "Solo se puede borrar del catálogo un producto en ceros y sin historial."
+severidad   = "media"
+historia    = "HU-03"
+# Sin patrón: la verifican las pruebas marcadas @pytest.mark.regla("RN-005")
+
+[[regla]]
+id          = "RN-006"
+titulo      = "Todo movimiento queda registrado"
+descripcion = "Cada entrada, salida o ajuste guarda fecha, motivo y usuario; sin motivo no se registra."
+severidad   = "alta"
+historia    = "HU-06"
+criterio    = "Dada una salida sin motivo, cuando se registra, entonces se rechaza"
+# Sin patrón: la verifican las pruebas marcadas @pytest.mark.regla("RN-006")
+
+[[regla]]
+id          = "RN-007"
+titulo      = "El código del producto es único"
+descripcion = "No puede haber dos productos con el mismo código; el código no distingue mayúsculas."
+severidad   = "media"
+historia    = "HU-02"
+# Sin patrón: la verifican las pruebas marcadas @pytest.mark.regla("RN-007")
+
+[[regla]]
+id          = "RN-008"
+titulo      = "Sin contraseñas escritas en el código"
+descripcion = "Las claves y contraseñas se leen de variables de entorno o de configuración, nunca del código fuente."
+severidad   = "alta"
+rutas       = ["ferreteria/"]
+prohibido   = '(CLAVE|PASSWORD|SECRET|TOKEN)[A-Z_]*\s*=\s*["\x27][^"\x27]+["\x27]'
+responsable = "Equipo backend"

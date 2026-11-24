@@ -1,0 +1,35 @@
+name: Compilar .exe
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+
+  exe:
+    needs: pruebas
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar PyInstaller
+        run: pip install pyinstaller
+      - name: Compilar el .exe
+        run: pyinstaller --onefile --console --name InventarioFerreteria --paths . main.py
+      - name: Subir el .exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: InventarioFerreteria-exe
+          path: dist/InventarioFerreteria.exe
