@@ -2,7 +2,8 @@
 
 Control de inventario de una ferretería en **Python puro** (solo biblioteca estándar: `sqlite3`,
 `datetime`). Maneja el catálogo de productos, los proveedores, las entradas, salidas y ajustes, la
-venta de mostrador y los reportes de resurtido, desde una interfaz gráfica (Tkinter) o un menú de consola.
+venta de mostrador y los reportes de resurtido, desde una interfaz gráfica (Tkinter), un menú de consola
+o una **API REST con FastAPI**.
 
 Es uno de los tres repositorios de prueba de **IA VOY**: su código y sus reglas de negocio están
 hechos para que el analizador tenga algo real que revisar.
@@ -18,15 +19,17 @@ hechos para que el analizador tenga algo real que revisar.
 | `ferreteria/reportes.py` | Valor del inventario, más vendidos, por categoría y sugerencia de compra |
 | `ferreteria/cli.py` | Menú de consola |
 | `ferreteria/gui.py` | Interfaz gráfica con Tkinter (la que abre el `.exe`) |
+| `ferreteria/api.py` | API REST con FastAPI (mismas reglas de negocio que la GUI y la consola) |
 | `ferreteria/gui_base.py` | Piezas comunes de la interfaz: tablas, formularios y ventana con pestañas |
 
 ## Cómo se usa
 
 ```bash
-pip install -r requirements.txt    # solo pytest, para las pruebas
+pip install -r requirements.txt    # FastAPI, uvicorn, pytest y httpx
 python main_gui.py                 # abre la interfaz gráfica con ferreteria.db
 python main.py                     # abre el menú con ferreteria.db
-pytest                             # 42 pruebas
+uvicorn main_api:app --reload      # API REST; documentación en http://127.0.0.1:8000/docs
+pytest                             # 50 pruebas (8 de la API)
 ```
 
 La venta de mostrador revisa primero todo el carrito: si falta existencia de un artículo, no

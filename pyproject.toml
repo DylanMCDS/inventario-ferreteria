@@ -3,6 +3,10 @@ name = "inventario-ferreteria"
 version = "1.0.0"
 description = "Control de inventario de una ferretería: productos, proveedores, movimientos y reportes"
 requires-python = ">=3.12"
+dependencies = ["fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.optional-dependencies]
+dev = ["pytest==8.3.3", "httpx>=0.27"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

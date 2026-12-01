@@ -32,9 +32,12 @@ CREATE TABLE IF NOT EXISTS movimientos (
 """
 
 
-def conectar(ruta: str = ":memory:") -> sqlite3.Connection:
-    """Abre la base, crea las tablas si faltan y devuelve la conexión."""
-    conn = sqlite3.connect(ruta)
+def conectar(ruta: str = ":memory:", varios_hilos: bool = False) -> sqlite3.Connection:
+    """Abre la base, crea las tablas si faltan y devuelve la conexión.
+
+    `varios_hilos` permite usar la conexión desde los hilos del servidor web (API).
+    """
+    conn = sqlite3.connect(ruta, check_same_thread=not varios_hilos)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.executescript(ESQUEMA)
