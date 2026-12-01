@@ -6,7 +6,7 @@ python -m pip install pyinstaller
 
 echo.
 echo === Compilando InventarioFerreteria.exe ===
-python -m PyInstaller --onefile --console --name InventarioFerreteria --paths . main.py
+python -m PyInstaller --onefile --windowed --name InventarioFerreteria --paths . main_gui.py
 
 echo.
 if exist dist\InventarioFerreteria.exe (

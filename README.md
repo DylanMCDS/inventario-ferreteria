@@ -2,7 +2,7 @@
 
 Control de inventario de una ferretería en **Python puro** (solo biblioteca estándar: `sqlite3`,
 `datetime`). Maneja el catálogo de productos, los proveedores, las entradas, salidas y ajustes, la
-venta de mostrador y los reportes de resurtido, desde un menú de consola.
+venta de mostrador y los reportes de resurtido, desde una interfaz gráfica (Tkinter) o un menú de consola.
 
 Es uno de los tres repositorios de prueba de **IA VOY**: su código y sus reglas de negocio están
 hechos para que el analizador tenga algo real que revisar.
@@ -17,11 +17,14 @@ hechos para que el analizador tenga algo real que revisar.
 | `ferreteria/movimientos.py` | Entradas, salidas, ajustes por inventario físico y venta de mostrador |
 | `ferreteria/reportes.py` | Valor del inventario, más vendidos, por categoría y sugerencia de compra |
 | `ferreteria/cli.py` | Menú de consola |
+| `ferreteria/gui.py` | Interfaz gráfica con Tkinter (la que abre el `.exe`) |
+| `ferreteria/gui_base.py` | Piezas comunes de la interfaz: tablas, formularios y ventana con pestañas |
 
 ## Cómo se usa
 
 ```bash
 pip install -r requirements.txt    # solo pytest, para las pruebas
+python main_gui.py                 # abre la interfaz gráfica con ferreteria.db
 python main.py                     # abre el menú con ferreteria.db
 pytest                             # 42 pruebas
 ```
@@ -66,6 +69,9 @@ UP, B, SIM, C4, RET y DTZ). Los menús de `cli.py` también salen con complejida
 - **En GitHub**: el workflow `.github/workflows/build-exe.yml` compila el `.exe` en Windows en cada
   push a `main` y lo deja como artefacto descargable.
 - **En tu PC con Windows**: `build_exe.bat` deja `dist\InventarioFerreteria.exe`.
+
+El `.exe` abre la interfaz gráfica (sin ventana de consola) y guarda los datos en `ferreteria.db`,
+en la carpeta desde donde se ejecuta. El menú de consola sigue disponible con `python main.py`.
 
 El `.exe` no se puede generar desde Linux ni macOS: PyInstaller compila solo para el sistema donde
 corre.
