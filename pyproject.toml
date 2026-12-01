@@ -21,3 +21,11 @@ select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RET", "DTZ"]
 # DTZ: es una aplicación de escritorio local, se trabaja con la fecha y hora
 # del equipo donde corre; no hay servidores en otras zonas horarias.
 ignore = ["DTZ001", "DTZ005", "DTZ011"]
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", ".venv/*", "build/*", "dist/*"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 60

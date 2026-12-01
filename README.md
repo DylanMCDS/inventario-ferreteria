@@ -29,7 +29,7 @@ pip install -r requirements.txt    # FastAPI, uvicorn, pytest y httpx
 python main_gui.py                 # abre la interfaz gráfica con ferreteria.db
 python main.py                     # abre el menú con ferreteria.db
 uvicorn main_api:app --reload      # API REST; documentación en http://127.0.0.1:8000/docs
-pytest                             # 50 pruebas (8 de la API)
+pytest --cov                       # 71 pruebas, cobertura ~98 % (mínimo exigido: 60 %)
 ```
 
 La venta de mostrador revisa primero todo el carrito: si falta existencia de un artículo, no
