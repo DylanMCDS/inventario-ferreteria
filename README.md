@@ -37,6 +37,8 @@ descuenta nada y no cobra.
 
 ## Reglas de negocio
 
+Las reglas están en `reglas_negocio.toml` (formato para el analizador) y en `reglas_negocio.pdf` (en lenguaje natural).
+
 | Regla | Qué dice | Cómo se verifica | Resultado esperado en IA VOY |
 |---|---|---|---|
 | RN-001 | El inventario nunca queda en negativo | Pruebas `@pytest.mark.regla("RN-001")` | Cumple |
