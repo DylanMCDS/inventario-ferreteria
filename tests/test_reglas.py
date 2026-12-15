@@ -1,4 +1,4 @@
-"""Pruebas de las reglas de negocio de reglas_negocio.toml."""
+"""Pruebas de las reglas de negocio (ver reglas_negocio.pdf)."""
 from datetime import date
 
 import pytest

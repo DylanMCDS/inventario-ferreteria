@@ -37,7 +37,7 @@ descuenta nada y no cobra.
 
 ## Reglas de negocio
 
-Las reglas están en `reglas_negocio.toml` (formato para el analizador) y en `reglas_negocio.pdf` (en lenguaje natural).
+Las reglas están en `reglas_negocio.pdf` (en orden numérico) y en `reglas_negocio_crud.docx` (ordenadas por operación del CRUD), ambos en lenguaje natural.
 
 | Regla | Qué dice | Cómo se verifica | Resultado esperado en IA VOY |
 |---|---|---|---|
